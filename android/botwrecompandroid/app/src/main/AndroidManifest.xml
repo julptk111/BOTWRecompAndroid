@@ -29,7 +29,7 @@
          16 GB copy - only asked for when that's chosen (BOTWRecompAndroidActivity.pickGameFolderInPlace) -->
     <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" tools:ignore="ScopedStorage" />
 
-    <application
+    <application android:extractNativeLibs="true"
         android:label="BOTWRecompAndroid"
         android:icon="@mipmap/ic_launcher"
         android:appCategory="game"
