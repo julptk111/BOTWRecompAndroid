@@ -1,1 +1,28 @@
-$(echo "cGFja2FnZSBjb20uYm90d3JlY29tcGFuZHJvaWQ7CgppbXBvcnQgYW5kcm9pZC5hcHAuQXBwbGljYXRpb247CmltcG9ydCBqYXZhLmlvLkZpbGU7CmltcG9ydCBqYXZhLmlvLkZpbGVXcml0ZXI7CmltcG9ydCBqYXZhLmlvLlByaW50V3JpdGVyOwpwdWJsaWMgY2xhc3MgQXBwIGV4dGVuZHMgQXBwbGljYXRpb24gewogICAgQE92ZXJyaWRlCiAgICBwdWJsaWMgdm9pZCBvbkNyZWF0ZSgpIHsKICAgICAgICBzdXBlci5vbkNyZWF0ZSgpOwogICAgICAgIFRocmVhZC5zZXREZWZhdWx0VW5jYXVnaHRFeGNlcHRpb25IYW5kbGVyKG5ldyBUaHJlYWQuVW5jYXVnaHRFeGNlcHRpb25IYW5kbGVyKCkgewogICAgICAgICAgICBAT3ZlcnJpZGUKICAgICAgICAgICAgcHVibGljIHZvaWQgdW5jYXVnaHRFeGNlcHRpb24oVGhyZWFkIHRocmVhZCwgVGhyb3dhYmxlIGUpIHsKICAgICAgICAgICAgICAgIHRyeSB7CiAgICAgICAgICAgICAgICAgICAgRmlsZSBkaXIgPSBnZXRFeHRlcm5hbEZpbGVzRGlyKG51bGwpOwogICAgICAgICAgICAgICAgICAgIGlmIChkaXIgIT0gbnVsbCkgewogICAgICAgICAgICAgICAgICAgICAgICBpZiAoIWRpci5leGlzdHMoKSkgZGlyLm1rZGlycygpOwogICAgICAgICAgICAgICAgICAgICAgICBGaWxlIGZpbGUgPSBuZXcgRmlsZShkaXIsICJjcmFzaF9sb2cudHh0Iik7CiAgICAgICAgICAgICAgICAgICAgICAgIFByaW50V3JpdGVyIHdyaXRlciA9IG5ldyBQcmludFdyaXRlcihuZXcgRmlsZVdyaXRlcihmaWxlKSk7CiAgICAgICAgICAgICAgICAgICAgICAgIGUucHJpbnRTdGFja1RyYWNlKHdyaXRlcik7CiAgICAgICAgICAgICAgICAgICAgICAgIHdyaXRlci5jbG9zZSgpOwogICAgICAgICAgICAgICAgICAgIH0KICAgICAgICAgICAgICAgIH0gY2F0Y2ggKEV4Y2VwdGlvbiBleCkge30KICAgICAgICAgICAgICAgIFN5c3RlbS5leGl0KDEpOwogICAgICAgICAgICB9CiAgICAgICAgfSk7CiAgICB9Cn0=" | base64 -d)
+package com.botwrecompandroid;
+
+import android.app.Application;
+import java.io.File;
+import java.io.FileWriter;
+import java.io.PrintWriter;
+public class App extends Application {
+    @Override
+    public void onCreate() {
+        super.onCreate();
+        Thread.setDefaultUncaughtExceptionHandler(new Thread.UncaughtExceptionHandler() {
+            @Override
+            public void uncaughtException(Thread thread, Throwable e) {
+                try {
+                    File dir = getExternalFilesDir(null);
+                    if (dir != null) {
+                        if (!dir.exists()) dir.mkdirs();
+                        File file = new File(dir, "crash_log.txt");
+                        PrintWriter writer = new PrintWriter(new FileWriter(file));
+                        e.printStackTrace(writer);
+                        writer.close();
+                    }
+                } catch (Exception ex) {}
+                System.exit(1);
+            }
+        });
+    }
+}
