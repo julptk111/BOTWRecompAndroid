@@ -1580,6 +1580,7 @@ public class BOTWRecompAndroidActivity extends SDLActivity {
     private String lastExit() {
         try {
             android.app.ActivityManager am = (android.app.ActivityManager) getSystemService(Context.ACTIVITY_SERVICE);
+        if (android.os.Build.VERSION.SDK_INT < 30) return "";
             List<android.app.ApplicationExitInfo> l = am.getHistoricalProcessExitReasons(getPackageName(), 0, 1);
             if (l.isEmpty()) return "";
             android.app.ApplicationExitInfo e = l.get(0);
