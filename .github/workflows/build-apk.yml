@@ -23,9 +23,27 @@ jobs:
           distribution: temurin
           java-version: '17'
 
+      - name: Cache Native Deps
+        uses: actions/cache@v4
+        with:
+          path: android/deps/out
+          key: ${{ runner.os }}-deps-${{ hashFiles('android/deps/build_deps.sh') }}
+          restore-keys: |
+            ${{ runner.os }}-deps-
+
+      - name: Cache Gradle
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: ${{ runner.os }}-gradle-${{ hashFiles('android/botwrecompandroid/**/*.gradle*') }}
+          restore-keys: |
+            ${{ runner.os }}-gradle-
+
       - name: Install NDK 30.0.16248370, CMake 3.30.4, SDK 36
         run: |
-          yes | "${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+          yes | "${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null 2>&1 || true
           "${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager" \
             "ndk;30.0.16248370" \
             "cmake;3.30.4" \
@@ -49,6 +67,6 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: botwrecomp-debug-apk
+          name: botwrecomp-android10-debug
           path: android/botwrecompandroid/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
